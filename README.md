@@ -28,7 +28,21 @@ in SQLite and analysed with SQL. No synthetic data.
   are scarce) and missing-wind reports grew from 30 in 2020 to 1,111
   in 2024. The report audits this before drawing conclusions.
 
-Full analysis, tables, methods and limitations: **[REPORT.md](REPORT.md)**.
+- **Return periods (2021–2024):** a peak wind of about **43 kt** is expected
+  once a year, **51 kt** once in five years and **54 kt** once in ten
+  (95% interval for 10 years: 45–67 kt). Estimates are stable across
+  thresholds up to 5 years and uncertain beyond. See
+  **[REPORT_EXTREMES.md](REPORT_EXTREMES.md)**.
+- **Gust-aware crosswind:** usability by report is 99.97% at 20 kt, but about
+  **14 storm days per year** have a reported crosswind of 20 kt or more.
+  The risk is rare in hours but regular in days, concentrated in afternoon
+  convective outflows.
+- **Second data-quality finding:** gust reports rise from 5 in 2020 to 76 in
+  2023, so the extreme-value analysis starts in 2021.
+
+Full analysis, tables, methods and limitations: **[REPORT.md](REPORT.md)**
+(wind regime and runway usability) and
+**[REPORT_EXTREMES.md](REPORT_EXTREMES.md)** (extreme winds and return periods).
 
 ## Repository layout
 
@@ -40,16 +54,23 @@ Full analysis, tables, methods and limitations: **[REPORT.md](REPORT.md)**.
 | `queries.sql` | SQL behind every table in the report |
 | `test_analysis.py` | Geometry, cleaning and data-integrity tests |
 | `REPORT.md` | Complete study: question, audit, methods, results, limits |
+| `extremes.py` | Peaks-over-threshold analysis: declustering, GPD fit, return levels, bootstrap intervals |
+| `test_extremes.py` | Tests for declustering, return-level formula, GPD fit and gust-reporting gap |
+| `REPORT_EXTREMES.md` | Extreme winds and return periods, 2021–2024 |
+| `extremes_results.json` | Machine-readable results of the extremes analysis |
+| `figures/` | Wind rose, heatmap, return-level plot, threshold stability, gust reporting by year |
 
 ## Run it
 
 ```bash
 python3 analysis.py                # builds weather.db, prints audit + usability
 sqlite3 weather.db < queries.sql   # reproduce the report tables
-python3 -m pytest -q               # tests
+python3 extremes.py                # return periods, writes extremes_results.json and figures/
+python3 -m pytest -q               # 12 tests
 ```
 
-Python 3.10+ standard library only; no external dependencies.
+`analysis.py` uses the Python 3.10+ standard library only. `extremes.py` also
+needs numpy, pandas, scipy and matplotlib (see `requirements.txt`).
 
 ## About
 
