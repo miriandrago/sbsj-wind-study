@@ -5,6 +5,8 @@ Airport (SBSJ), Brazil, built end to end on real public data:
 33,106 valid METAR wind observations (routine hourly reports plus SPECI specials), cleaned in Python, stored
 in SQLite and analysed with SQL. No synthetic data.
 
+![Wind rose](figures/wind_rose.png)
+
 ## Headline results
 
 - **Prevailing wind:** south through southeast (S 11.84%, SE 10.56%,

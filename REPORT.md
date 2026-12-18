@@ -149,6 +149,12 @@ followed by SSE (6.74 kt) and ESE (6.40 kt): the most frequent winds are
 also the most energetic, and they blow roughly **along** the 150° runway
 axis. The rarest sectors are NW (2.27%), NNW (2.53%) and WNW (2.85%).
 
+![Wind rose](figures/wind_rose.png)
+
+*Figure 1 — Wind rose by direction sector and speed class. The red line
+is the runway 15/33 axis: the dominant S/SE flow runs close to parallel
+to it, which is why crosswind usability is so high.*
+
 ### 4.3 Seasonality
 
 | Month | Obs. | Mean speed (kt) | Max gust (kt) | Gust reports | Calm % | Usability ≤13 kt % | Exceedances |
@@ -182,6 +188,12 @@ Gust reports follow the same curve, peaking at 19:00 UTC (2.22% of
 reports). This is the classic convective/sea-breeze afternoon maximum.
 Caveat: overnight hours have far fewer reports (§2.3), so the night-time
 values rest on a thinner, possibly non-representative sample.
+
+![Mean wind speed by month and hour](figures/heatmap_hour_month.png)
+
+*Figure 2 — Mean sustained speed by month and hour (UTC). The blank
+block is the night reporting gap (§2.3); the hot corner is the
+October–December late afternoon.*
 
 ### 4.5 Runway 15/33 usability
 
@@ -306,6 +318,7 @@ those episodes.
 python3 analysis.py          # cleans raw CSV, builds weather.db, prints audit + usability
 sqlite3 weather.db < queries.sql   # every table in this report
 python3 -m pytest -q         # cleaning, geometry and integrity tests
+python3 charts.py            # regenerates figures/ (needs matplotlib)
 ```
 
 Python 3.10+ standard library only. The raw CSV is committed unchanged;
