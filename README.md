@@ -27,7 +27,6 @@ in SQLite and analysed with SQL. No synthetic data.
 - **Data-quality finding:** distinct-hour coverage is 71.2% (75.5% observation ratio) (night reports
   are scarce) and missing-wind reports grew from 30 in 2020 to 1,111
   in 2024. The report audits this before drawing conclusions.
-
 - **Return periods (2021–2024):** a peak wind of about **43 kt** is expected
   once a year, **51 kt** once in five years and **54 kt** once in ten
   (95% interval for 10 years: 45–67 kt). Estimates are stable across
@@ -70,7 +69,8 @@ python3 -m pytest -q               # 12 tests
 ```
 
 `analysis.py` uses the Python 3.10+ standard library only. `extremes.py` also
-needs numpy, pandas, scipy and matplotlib (see `requirements.txt`).
+needs numpy, pandas, scipy and matplotlib, and `charts.py` needs matplotlib
+(see `requirements.txt`).
 
 ## About
 

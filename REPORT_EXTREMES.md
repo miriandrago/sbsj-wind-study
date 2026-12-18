@@ -27,6 +27,8 @@ so peak equals sustained in that case.
 | 2023 | 76 | 45 |
 | 2024 | 60 | 50 |
 
+![Gust reports by year](figures/gust_reports_by_year.png)
+
 2020 has almost no gust values, so its low maximum (27 kt) reflects how winds
 were reported, not a calm year. Counting storms above 28 kt, 2020 has zero.
 A peaks-over-threshold model needs a roughly stationary event rate, so the
@@ -70,8 +72,9 @@ so reports cannot be treated as independent.
 | 25 years | 57.3 | 46.1 – 81.1 |
 
 The observed maximum (51 kt on 2021-03-09) sits close to the fitted
-5-year level, which is what one expects from a 4-year record. See
-`figures/return_levels.png`.
+5-year level, which is what one expects from a 4-year record.
+
+![Return levels](figures/return_levels.png)
 
 ### 4.2 Sensitivity to threshold and window
 
@@ -89,7 +92,9 @@ Return levels (kt), point estimate:
 Up to 5 years the estimates agree within about 2 kt across every choice. At
 10 years and beyond they depend more on the threshold, and the intervals
 grow quickly (25-year upper bound above 80 kt). The shape parameter is
-stable in sign across thresholds (`figures/threshold_stability.png`).
+stable in sign across thresholds.
+
+![Threshold stability](figures/threshold_stability.png)
 
 ### 4.3 What this means for runway 15/33
 
