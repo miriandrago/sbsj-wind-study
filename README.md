@@ -2,7 +2,7 @@
 
 Wind regime and runway usability analysis for São José dos Campos
 Airport (SBSJ), Brazil, built end to end on real public data:
-33,106 valid hourly METAR wind observations, cleaned in Python, stored
+33,106 valid METAR wind observations (routine hourly reports plus SPECI specials), cleaned in Python, stored
 in SQLite and analysed with SQL. No synthetic data.
 
 ## Headline results
@@ -22,7 +22,7 @@ in SQLite and analysed with SQL. No synthetic data.
   240° on 2021-03-09 — convective outflows from W/SW on spring/summer
   afternoons, almost perpendicular to the runway, are the real
   crosswind risk; the steady regime is not.
-- **Data-quality finding:** coverage is 75.5% of hours (night reports
+- **Data-quality finding:** distinct-hour coverage is 71.2% (75.5% observation ratio) (night reports
   are scarce) and missing-wind reports grew from 30 in 2020 to 1,111
   in 2024. The report audits this before drawing conclusions.
 

@@ -2,7 +2,7 @@
 
 **Author:** Mirian Drago — meteorologist (UFPA), master's student in
 Aeronautical Infrastructure Engineering at ITA, Brazil.
-**Data:** real hourly METAR wind observations, 2020–2024 (see §2).
+**Data:** real METAR wind observations (routine hourly reports plus SPECI specials), 2020–2024 (see §2).
 **Code:** Python (standard library only) + SQLite; all numbers below are
 reproducible from the raw file in this repository (§7).
 
@@ -28,7 +28,7 @@ five years of real observations:
 
 ### 2.1 Source
 
-Hourly METAR wind reports (direction in degrees, sustained speed and gust
+METAR wind reports — routine hourly reports plus SPECI special reports issued between them when conditions change significantly — (direction in degrees, sustained speed and gust
 in knots) for station SBSJ, 1 Jan 2020 – 31 Dec 2024, retrieved from the
 Iowa Environmental Mesonet (IEM) ASOS/METAR archive maintained by Iowa
 State University, which redistributes public aviation weather reports.
@@ -47,13 +47,19 @@ in this study.
 - Gusts are reported in only **226 observations (0.68%)**. METAR reports
   a gust only when it exceeds the sustained wind by a threshold, so a
   missing gust means "no significant gust", not zero.
-- No duplicate timestamps were found.
+- No exact duplicate timestamps were found. However, **2,351 valid
+  observations (7.1%) fall outside the top of the hour**: these are SPECI
+  special reports, issued precisely when weather deteriorates. They are
+  kept, because they capture operationally important moments, but they
+  mean storm episodes are weighted more heavily than calm periods in any
+  per-observation count. Section 4.8 therefore also counts independent
+  episodes.
 
 ### 2.3 Coverage — read this before trusting any average
 
 Coverage is **not uniform**, and the gaps are informative:
 
-| Year | Valid obs. | Hours in year | Coverage | Dropped (missing) |
+| Year | Valid obs. | Hours in year | Obs./hours | Dropped (missing) |
 |---|---|---|---|---|
 | 2020 | 7,373 | 8,784 | 83.9% | 30 |
 | 2021 | 6,549 | 8,760 | 74.8% | 645 |
@@ -80,6 +86,12 @@ Two distinct gap mechanisms appear:
 Because of (1), all statistics below describe **reported, mostly
 operating-hour conditions**, not a complete climatology. Because of (2),
 year-by-year comparisons carry extra uncertainty in 2023–2024.
+
+A note on the coverage metric: the table divides observations by hours,
+which overstates true hour coverage because SPECI reports add extra
+observations inside already-covered hours. Counting distinct hour slots
+with at least one valid report gives **31,214 of 43,848 hours (71.2%)**
+actually covered, versus the 75.5% observation ratio.
 
 ## 3. Methods
 
@@ -229,6 +241,29 @@ steady-state problem; it is an episodic, convective, late-afternoon
 problem. Note also 2022-10-29: a 42 kt gust from 330° produced **zero**
 crosswind because it blew straight down the runway axis.
 
+### 4.8 Sensitivity: episodes and gust crosswind
+
+Two checks on the exceedance counts, prompted by review:
+
+**Independent episodes.** Because SPECI reports cluster inside storms,
+per-observation exceedances overcount single events (the 28 Nov 2024
+storm appears three times in the table above). Grouping exceedances
+separated by more than 3 hours into episodes: the 368 observations
+above 10 kt form **231 episodes** in five years; the 112 above 13 kt
+form **81 episodes**; the 10 above 20 kt form **9 episodes**. The
+conclusion is unchanged — limit-breaking crosswind is rare and episodic
+— but episodes, not observations, are the honest unit for "how often
+does this happen".
+
+**Gust crosswind.** Usability above uses sustained wind. Among the 226
+reports that include a gust, computing crosswind from the gust instead
+gives 176 reports (78%) above 10 kt, 162 (72%) above 13 kt and 86 (38%)
+above 20 kt, with a maximum gust crosswind of 51 kt. This does not
+contradict the usability result: gust reports exist almost only during
+convective events, so they are a selected sample of the worst moments,
+not of operating time. It does quantify what a crew can face inside
+those episodes.
+
 ## 5. Interpretation
 
 1. **The runway is well oriented.** Prevailing and strongest common
@@ -248,7 +283,8 @@ crosswind because it blew straight down the runway axis.
 
 ## 6. Limitations
 
-- Coverage is 75.5% of hours and biased toward operating hours;
+- Distinct-hour coverage is 71.2% (75.5% observation ratio) and biased
+  toward operating hours;
   overnight conditions are under-sampled (§2.3).
 - Crosswind uses sustained wind only. Gust crosswind — operationally
   relevant — cannot be computed for the 99.3% of reports without a gust

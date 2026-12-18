@@ -1,6 +1,6 @@
 """SBSJ wind study: real METAR data, cleaning, SQLite loading and analysis.
 
-Data: hourly METAR wind observations (direction, sustained speed, gust)
+Data: METAR wind observations (routine hourly + SPECI specials) (direction, sustained speed, gust)
 for São José dos Campos Airport (SBSJ), Brazil, 2020-2024, retrieved from
 the Iowa Environmental Mesonet (IEM) ASOS/METAR archive, Iowa State
 University, which redistributes public aviation weather reports.
@@ -15,8 +15,10 @@ Cleaning rules
   not distort the direction distribution.
 - Gust is NULL when not reported (METAR only reports gusts above a
   threshold relative to sustained wind, so absence is not zero).
-- Duplicate timestamps (SPECI reports between routine METARs) are kept;
-  the coverage audit reports how many exist.
+- SPECI special reports between routine METARs are kept (they capture
+  deteriorating weather); exact duplicate timestamps are counted in the
+  audit. Off-hour reports overweight storm episodes in per-observation
+  counts, so the report also counts independent episodes.
 """
 from __future__ import annotations
 
